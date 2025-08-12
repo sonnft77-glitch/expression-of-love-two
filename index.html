@@ -1,0 +1,278 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ungkapan Cinta</title>
+  <style>
+    :root{
+      --bg:#FFF5F7;
+      --card:#ffffff;
+      --accent:#ff5c8a;
+      --accent-2:#ff9bb3;
+      --muted:#6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+      --radius:18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg),#FFEFF5 60%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      color:#222;
+    }.app{
+  width:100%;
+  max-width:980px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:28px;
+  align-items:start;
+}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;}
+}
+
+.left{
+  background:linear-gradient(180deg,var(--card),#fff);
+  border-radius:var(--radius);
+  padding:28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  position:relative;
+  overflow:hidden;
+}
+
+.brand{
+  display:flex;gap:12px;align-items:center;margin-bottom:12px
+}
+.logo{
+  width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:grid;place-items:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(255,92,138,0.18)
+}
+h1{margin:0;font-size:22px}
+p.lead{margin:6px 0 18px;color:var(--muted)}
+
+.quote-card{
+  border-radius:14px;padding:22px;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 20px rgba(0,0,0,0.06);
+  display:flex;flex-direction:column;gap:12px;min-height:160px;position:relative;
+}
+.quote-text{font-size:18px;line-height:1.4}
+.quote-author{margin-top:auto;text-align:right;color:var(--muted);font-size:14px}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{background:var(--accent);color:white;padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:600;box-shadow: 0 8px 18px rgba(255,92,138,0.16)}
+.btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(255,92,138,0.12);box-shadow:none}
+
+.right{
+  padding:20px;border-radius:var(--radius);background:transparent;display:flex;flex-direction:column;gap:14px;align-items:stretch;justify-content:flex-start;
+}
+
+label{font-weight:600;font-size:13px;color:#333}
+input[type=text], textarea, select{
+  width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);font-size:14px;outline:none;background:linear-gradient(180deg,#fff, #fff8);
+  resize:vertical;
+}
+textarea{min-height:96px}
+
+.list{display:flex;flex-direction:column;gap:10px}
+.sample{
+  padding:12px;border-radius:10px;background:linear-gradient(135deg, rgba(255,156,179,0.12), rgba(255,92,138,0.04));cursor:pointer;border:1px dashed rgba(255,92,138,0.06)
+}
+.sample small{display:block;color:var(--muted);font-size:12px}
+
+footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* little heart background */
+.hearts{position:absolute;right:-40px;top:-40px;opacity:0.08;font-size:240px;transform:rotate(-12deg);pointer-events:none}
+
+/* subtle floating hearts animation */
+.floating-heart{position:absolute;width:26px;height:26px;border-radius:50%;transform:rotate(45deg);background:var(--accent);box-shadow:0 8px 18px rgba(255,92,138,0.16);animation:float 5s infinite}
+.floating-heart::before,.floating-heart::after{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:var(--accent)}
+.floating-heart::before{top:-12px;left:0}
+.floating-heart::after{left:12px;top:0}
+@keyframes float{0%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(-18px) rotate(45deg)}100%{transform:translateY(0) rotate(45deg)}}
+
+/* small utilities */
+.flex{display:flex;gap:8px}
+.muted{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="left">
+      <div class="brand">
+        <div class="logo">❤</div>
+        <div>
+          <h1>Ungkapan Cinta</h1>
+          <p class="lead">Buatkan pesan cinta yang manis — pilih dari contoh, edit sendiri, lalu bagikan.</p>
+        </div>
+      </div><div class="quote-card" id="quoteCard">
+    <div class="quote-text" id="quoteText">Tekan "Acak Ungkapan" untuk melihat pesan manis...</div>
+    <div class="quote-author" id="quoteAuthor"></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="btnRandom">Acak Ungkapan</button>
+    <button class="btn secondary" id="btnCopy">Salin Teks</button>
+    <button class="btn secondary" id="btnShare">Bagikan</button>
+  </div>
+
+  <footer>
+    <div class="muted">Tip: Klik salah satu contoh di kanan untuk memuatnya, kemudian edit jika perlu.</div>
+  </footer>
+
+  <div class="hearts">❤</div>
+  <!-- floating hearts for subtle effect -->
+  <div class="floating-heart" style="left:12px;bottom:12px;animation-duration:6s"></div>
+  <div class="floating-heart" style="left:60px;bottom:80px;animation-duration:7s;opacity:0.9"></div>
+</div>
+
+<aside class="right">
+  <div>
+    <label for="toName">Untuk (nama)</label>
+    <input id="toName" type="text" placeholder="Nama ..." />
+  </div>
+
+  <div>
+    <label for="customMsg">Ubah / Tulis Pesan</label>
+    <textarea id="customMsg" placeholder="Tulis pesan cinta di sini..."></textarea>
+  </div>
+
+  <div class="flex">
+    <button class="btn" id="btnApply">Terapkan ke kartu</button>
+    <button class="btn secondary" id="btnSave">Simpan (.txt)</button>
+  </div>
+
+  <hr />
+  <div>
+    <label>Contoh Ungkapan</label>
+    <div class="list" id="samples">
+      <!-- samples populated by JS -->
+    </div>
+  </div>
+</aside>
+
+  </div>  <script>
+    // --- Data: contoh ungkapan cinta ---
+    const samples = [
+      {text: "Kamu adalah cerita terbaik yang pernah ditulis takdirku.", author: "— Aku"},
+      {text: "Di antara jutaan bintang, aku memilih memandangi mata kamu.", author: "— Sayang"},
+      {text: "Setiap detik bersamamu terasa seperti pulang.", author: "— Hati"},
+      {text: "Jika aku bisa memberi satu alasan setiap hari, itu adalah senyummu.", author: "— Untukmu"},
+      {text: "Kamu bukan hanya milikku, tapi juga alasan aku ingin menjadi lebih baik.", author: "— Selamanya"},
+      {text: "Cinta kita sederhana: aku & kamu, selalu berusaha.", author: "— Kita"},
+      {text: "Hatiku tidak mengetik, hatiku memanggil namamu.", author: "— Rindu"},
+    ];
+
+    // --- Element references ---
+    const quoteText = document.getElementById('quoteText');
+    const quoteAuthor = document.getElementById('quoteAuthor');
+    const btnRandom = document.getElementById('btnRandom');
+    const btnCopy = document.getElementById('btnCopy');
+    const btnShare = document.getElementById('btnShare');
+    const samplesEl = document.getElementById('samples');
+    const toName = document.getElementById('toName');
+    const customMsg = document.getElementById('customMsg');
+    const btnApply = document.getElementById('btnApply');
+    const btnSave = document.getElementById('btnSave');
+
+    // render sample list
+    function renderSamples(){
+      samplesEl.innerHTML = '';
+      samples.forEach((s, i) => {
+        const el = document.createElement('div');
+        el.className = 'sample';
+        el.innerHTML = `<strong>${s.text}</strong><small>${s.author}</small>`;
+        el.addEventListener('click', () => {
+          customMsg.value = s.text;
+        });
+        samplesEl.appendChild(el);
+      });
+    }
+    renderSamples();
+
+    // show random quote
+    function showRandom(){
+      const i = Math.floor(Math.random()*samples.length);
+      const s = samples[i];
+      displayQuote(s.text, s.author);
+      // small heart pulse when changing
+      pulseCard();
+    }
+
+    function displayQuote(text, author=""){
+      const name = toName.value.trim();
+      const finalText = name ? `${name}, ${text}` : text;
+      quoteText.textContent = finalText;
+      quoteAuthor.textContent = author;
+    }
+
+    btnRandom.addEventListener('click', showRandom);
+
+    btnApply.addEventListener('click', ()=>{
+      const txt = customMsg.value.trim();
+      if(!txt){alert('Tulis atau pilih pesan terlebih dahulu.'); return}
+      displayQuote(txt, '— Dariku');
+      pulseCard();
+    });
+
+    btnCopy.addEventListener('click', async ()=>{
+      const full = quoteText.textContent + (quoteAuthor.textContent? '\n' + quoteAuthor.textContent : '');
+      try{
+        await navigator.clipboard.writeText(full);
+        alert('Teks disalin ke clipboard!');
+      }catch(e){
+        alert('Gagal menyalin. Silakan salin secara manual.');
+      }
+    });
+
+    btnShare.addEventListener('click', async ()=>{
+      const full = quoteText.textContent + (quoteAuthor.textContent? '\n' + quoteAuthor.textContent : '');
+      if(navigator.share){
+        try{await navigator.share({title:'Ungkapan Cinta', text:full});}
+        catch(e){/* user cancelled */}
+      }else{
+        // fallback
+        try{await navigator.clipboard.writeText(full); alert('Fitur share tidak tersedia. Teks disalin ke clipboard.')}catch(e){alert('Fitur share tidak tersedia. Silakan salin manual.')}
+      }
+    });
+
+    // Save as .txt
+    btnSave.addEventListener('click', ()=>{
+      const name = toName.value.trim();
+      const content = (name? (name + ',\n') : '') + quoteText.textContent + (quoteAuthor.textContent? '\n' + quoteAuthor.textContent : '');
+      const blob = new Blob([content], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ungkapan-cinta.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // subtle card pulse animation
+    function pulseCard(){
+      const c = document.getElementById('quoteCard');
+      c.animate([
+        {transform: 'scale(1)'},
+        {transform: 'scale(1.02)'},
+        {transform: 'scale(1)'}
+      ], {duration:340, easing:'ease-out'});
+    }
+
+    // initialize with first sample
+    displayQuote('Tekan "Acak Ungkapan" atau pilih contoh di kanan untuk mulai.', '');
+
+    // keyboard shortcut: R = random
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='r'){ showRandom(); }});
+
+  </script></body>
+</html>
